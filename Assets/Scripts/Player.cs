@@ -1,0 +1,74 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public float speed=5;
+
+    public Rigidbody2D rb;
+    public float jump=5;
+
+    public bool isgrounded=false;
+    public Animator animator;
+    public Vector3 rotation;
+
+
+    void Start()
+    {
+        rb=GetComponent<Rigidbody2D>();
+        animator=GetComponent<Animator>();
+        rotation=transform.eulerAngles; //دریافت جهت بازیکن
+    }
+
+    void Update()
+    {
+        float direction=Input.GetAxis("Horizontal");
+
+        // کاراکتر در حال حرکت بود
+        if (direction!=0)
+        {
+            animator.SetBool("isRunning",true);
+        }
+        else //ثابت
+        {
+            animator.SetBool("isRunning",false);
+        }
+
+        if (direction < 0)//چپ
+        {
+            transform.eulerAngles=rotation - new Vector3(0,180,0);
+            transform.Translate(Vector2.right * speed *-direction *Time.deltaTime);
+
+        }
+        if (direction > 0) //راست
+        {
+            transform.eulerAngles=rotation;
+            transform.Translate(Vector2.right * speed *direction *Time.deltaTime);
+        }
+
+        if (isgrounded == false)
+        {
+            animator.SetBool("isJumping",true);
+        }
+        else
+        {
+            animator.SetBool("isJumping",false);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space) && isgrounded)
+        {
+            rb.AddForce(Vector2.up * jump , ForceMode2D.Impulse);
+            isgrounded=false;
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isgrounded=true;
+        }
+    }
+}
