@@ -13,8 +13,8 @@ public class Player : MonoBehaviour
     public bool isgrounded=false;
     public Animator animator;
     public Vector3 rotation;
-
     private ScoreManager scoreManager;
+    public GameObject panel;
 
     void Start()
     {
@@ -72,6 +72,13 @@ public class Player : MonoBehaviour
         {
             isgrounded=true;
         }
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(gameObject); //destroy froxy
+            panel.SetActive(true);
+
+        }
+        
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -84,6 +91,11 @@ public class Player : MonoBehaviour
         if (other.gameObject.CompareTag("gem"))
         {
             Destroy(other.gameObject);
+        }
+        if (other.gameObject.CompareTag("frog"))
+        {
+            Destroy(gameObject); //destroy froxy
+            panel.SetActive(true);
         }
     }
 }
