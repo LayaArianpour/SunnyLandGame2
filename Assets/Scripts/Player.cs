@@ -14,12 +14,14 @@ public class Player : MonoBehaviour
     public Animator animator;
     public Vector3 rotation;
 
+    private ScoreManager scoreManager;
 
     void Start()
     {
         rb=GetComponent<Rigidbody2D>();
         animator=GetComponent<Animator>();
         rotation=transform.eulerAngles; //دریافت جهت بازیکن
+        scoreManager=GameObject.FindGameObjectWithTag("ScoreText").GetComponent<ScoreManager>();
     }
 
     void Update()
@@ -69,6 +71,19 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isgrounded=true;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("cherry"))
+        {
+            Destroy(other.gameObject);
+            scoreManager.AddScore();
+        }
+        if (other.gameObject.CompareTag("gem"))
+        {
+            Destroy(other.gameObject);
         }
     }
 }
